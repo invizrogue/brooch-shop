@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN python manage.py collectstatic --noinput
 
-EXPOSE 8000
+# Hugging Face Spaces подаёт порт через переменную PORT (по умолчанию 7860)
+EXPOSE 7860
 
-CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed --if-empty && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --access-logfile - --error-logfile -"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed --if-empty && gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-7860} --access-logfile - --error-logfile -"]
