@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: brooch-shop
+    runtime: docker
+    plan: free
+    healthCheckPath: /

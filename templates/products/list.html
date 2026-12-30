@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="row">
+    <div>
+      <strong>Сортировка:</strong>
+      <a href="?sort=name&per_page={{ per_page }}">по алфавиту</a> ·
+      <a href="?sort=price_asc&per_page={{ per_page }}">цена ↑</a> ·
+      <a href="?sort=price_desc&per_page={{ per_page }}">цена ↓</a>
+    </div>
+    <div>
+      на странице:
+      <a href="?sort={{ sort }}&amp;per_page=20">20</a>
+      <a href="?sort={{ sort }}&amp;per_page=50">50</a>
+      <a href="?sort={{ sort }}&amp;per_page=100">100</a>
+    </div>
+  </div>
+  <p class="muted" style="margin:8px 0 0;">Всего товаров: {{ page.paginator.count }}</p>
+</div>
+
+<div class="grid">
+  {% for product in page.object_list %}
+    <div class="item">
+      <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+      <span class="price">{{ product.price }} ₽</span>
+      {% if product.stock %}
+        <span class="stock-in">В наличии: {{ product.stock }} шт.</span>
+      {% else %}
+        <span class="stock-out">Нет в наличии</span>
+      {% endif %}
+      <form method="post" action="{% url 'cart_add' product.pk %}" style="display:flex; gap:8px; align-items:center; margin-top:auto;">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock|default:1 }}" style="width:70px;" {% if not product.stock %}disabled{% endif %}>
+        <button {% if not product.stock %}disabled{% endif %}>В корзину</button>
+      </form>
+    </div>
+  {% empty %}
+    <p class="muted">Товаров пока нет.</p>
+  {% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<div class="card">
+  <div class="pagination">
+    {% if page.has_previous %}
+      <a href="?sort={{ sort }}&amp;per_page={{ per_page }}&amp;page={{ page.previous_page_number }}">← Назад</a>
+    {% endif %}
+    <span class="current">стр. {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}
+      <a href="?sort={{ sort }}&amp;per_page={{ per_page }}&amp;page={{ page.next_page_number }}">Вперёд →</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

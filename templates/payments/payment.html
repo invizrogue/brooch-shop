@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Оплата заказа {{ order.number }}</h2>
+  <p class="muted" style="margin-top:-6px;">К оплате: <strong>{{ order.total }} ₽</strong> — тестовая оплата, реальные деньги не списываются.</p>
+  <form method="post" action="" style="margin-top:10px;">
+    {% csrf_token %}
+    <div class="row">
+      <input type="text" name="card" placeholder="Номер карты" value="4276 0000 0000 0000" style="width:220px;">
+      <input type="text" name="exp" placeholder="ММ/ГГ" value="12/29" style="width:90px;">
+      <input type="text" name="cvc" placeholder="CVC" value="123" style="width:80px;">
+      <button>Оплатить {{ order.total }} ₽</button>
+    </div>
+  </form>
+  <p style="margin-top:12px;"><a class="muted" href="{% url 'order_detail' order.pk %}">← Отмена оплаты</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Вход — Магазин брошек{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px; margin:0 auto;">
+  <h2>Вход</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <p class="stock-out">{{ form.non_field_errors.0 }}</p>
+    {% endif %}
+    <label>Логин
+      <input type="text" name="username" value="{{ form.username.value|default:'' }}" required autofocus>
+    </label>
+    <label>Пароль
+      <input type="password" name="password" required>
+    </label>
+    {% if form.username.errors %}<p class="stock-out">{{ form.username.errors.0 }}</p>{% endif %}
+    {% if form.password.errors %}<p class="stock-out">{{ form.password.errors.0 }}</p>{% endif %}
+    <div style="margin-top:14px;">
+      <button type="submit">Войти</button>
+    </div>
+  </form>
+  <p class="muted" style="margin-top:14px;">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрируйтесь</a></p>
+</div>
+{% endblock %}

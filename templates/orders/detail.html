@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Заказ {{ order.number }}</h2>
+  <p class="muted" style="margin-top:-6px;">от {{ order.created_at|date:"d.m.Y H:i" }}</p>
+  <table>
+    <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Итого</th></tr>
+    {% for item in order.items.all %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.price }} ₽</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.total }} ₽</td>
+    </tr>
+    {% endfor %}
+    <tr><th colspan="3">Итого</th><th>{{ order.total }} ₽</th></tr>
+  </table>
+
+  <p>
+    Статус: <span class="b-{{ order.status }}">{{ order.get_status_display }}</span>
+    {% if order.payment %}
+      · оплачен: {{ order.payment.created_at|date:"d.m.Y H:i" }} ({{ order.payment.amount }} ₽, способ: {{ order.payment.method }})
+    {% endif %}
+  </p>
+
+  <div class="row" style="margin-top:12px;">
+    {% if order.status == 'pending' %}
+      <a class="btn" href="{% url 'payment' order.pk %}">Перейти к оплате</a>
+    {% elif order.status == 'paid' %}
+      <form method="post" action="{% url 'mark_delivered' order.pk %}">
+        {% csrf_token %}<button class="secondary">Отметить доставленным</button>
+      </form>
+    {% endif %}
+    <a class="btn secondary" href="{% url 'order_history' %}">К списку заказов</a>
+  </div>
+</div>
+{% endblock %}

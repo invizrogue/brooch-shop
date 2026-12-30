@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>{{ product.name }}</h2>
+  <p class="price" style="font-size:22px; margin:4px 0;">{{ product.price }} ₽</p>
+  {% if product.stock %}
+    <span class="stock-in">В наличии: {{ product.stock }} шт.</span>
+  {% else %}
+    <span class="stock-out">Нет в наличии</span>
+  {% endif %}
+  {% if product.description %}<p>{{ product.description|linebreaksbr }}</p>{% endif %}
+
+  <div class="row" style="margin-top:16px;">
+    <form method="post" action="{% url 'cart_add' product.pk %}" class="row">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock|default:1 }}" {% if not product.stock %}disabled{% endif %}>
+      <button class="secondary" {% if not product.stock %}disabled{% endif %}>Добавить в корзину</button>
+    </form>
+    {% if product.stock %}
+    <form method="post" action="{% url 'order_new' %}" class="row">
+      {% csrf_token %}
+      <input type="hidden" name="product_id" value="{{ product.pk }}">
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width:70px;">
+      <button>Заказать сразу</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

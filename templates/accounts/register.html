@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — Магазин брошек{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px; margin:0 auto;">
+  <h2>Регистрация</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <p class="stock-out">{{ form.non_field_errors.0 }}</p>
+    {% endif %}
+    {% for field in form %}
+      <label>{{ field.label }}
+        {{ field }}
+      </label>
+      {% if field.errors %}<p class="stock-out">{{ field.errors.0 }}</p>{% endif %}
+    {% endfor %}
+    <div style="margin-top:14px;">
+      <button type="submit">Создать аккаунт</button>
+    </div>
+  </form>
+  <p class="muted" style="margin-top:14px;">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</div>
+{% endblock %}
