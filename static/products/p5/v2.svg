@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Брошка «Звезда»">
+  <rect width="400" height="400" rx="28" fill="#fdf0e0"/>
+  <g opacity="0.3" fill="#c9975c"><circle cx="34" cy="36" r="5"/><circle cx="366" cy="34" r="5"/><circle cx="36" cy="364" r="5"/><circle cx="364" cy="366" r="5"/><circle cx="200" cy="28" r="5"/><circle cx="26" cy="200" r="5"/></g>
+  <circle cx="200" cy="188" r="130" fill="#ffffff" opacity="0.55"/>
+  <circle cx="200" cy="188" r="130" fill="none" stroke="#c9975c" stroke-width="6"/>
+  <circle cx="200" cy="188" r="116" fill="none" stroke="#c9975c" stroke-width="2" opacity="0.55"/>
+  <g transform="translate(200 188) rotate(14) scale(0.92)"><polygon points="0.0,-88.0 22.3,-30.7 83.7,-27.2 36.1,11.7 51.7,71.2 0.0,38.0 -51.7,71.2 -36.1,11.7 -83.7,-27.2 -22.3,-30.7" fill="#b57a2e" stroke="#c9975c" stroke-width="3" stroke-linejoin="round"/><circle r="26" fill="#d9a05b" opacity="0.85"/><circle r="9" fill="#c9975c"/></g>
+  <line x1="200" y1="324" x2="200" y2="344" stroke="#c9975c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="350" r="6" fill="#c9975c"/>
+</svg>

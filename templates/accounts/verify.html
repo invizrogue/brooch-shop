@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Подтверждение почты — Магазин брошек{% endblock %}
+{% block content %}
+<div class="card" style="max-width:560px; margin:0 auto;">
+  <h2>Подтверждение почты</h2>
+  <p class="stock-out">{{ error }}</p>
+  <div class="row" style="margin-top:16px;">
+    <a class="btn" href="{% url 'login' %}">Войти</a>
+    <a class="btn secondary" href="{% url 'register' %}">Новая регистрация</a>
+  </div>
+</div>
+{% endblock %}

@@ -8,7 +8,22 @@
   {% else %}
     <span class="stock-out">Нет в наличии</span>
   {% endif %}
-  {% if product.description %}<p>{{ product.description|linebreaksbr }}</p>{% endif %}
+
+  {% if product.images %}
+  <div style="margin-top:16px;">
+    <img id="gallery-main" class="gallery-main" src="/static/{{ product.images.0 }}" alt="{{ product.name }}">
+    <div class="thumbs">
+      {% for img in product.images %}
+        <img src="/static/{{ img }}" alt="Вид {{ forloop.counter }}" class="{% if forloop.first %}active{% endif %}"
+             onclick="var m=document.getElementById('gallery-main'); m.src=this.src; document.querySelectorAll('.thumbs img').forEach(function(i){i.classList.remove('active')}); this.classList.add('active');">
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="placeholder-img" style="height:320px; max-width:420px; font-size:72px; margin-top:16px;">🎀</div>
+  {% endif %}
+
+  {% if product.description %}<p style="margin-top:16px;">{{ product.description|linebreaksbr }}</p>{% endif %}
 
   <div class="row" style="margin-top:16px;">
     <form method="post" action="{% url 'cart_add' product.pk %}" class="row">

@@ -21,5 +21,6 @@
     </div>
   </form>
   <p class="muted" style="margin-top:14px;">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрируйтесь</a></p>
+  <p class="muted" style="margin-top:8px;">Не получается войти? Возможно, почта ещё не подтверждена — <a href="{% url 'resend' %}">запросите новую ссылку</a>.</p>
 </div>
 {% endblock %}

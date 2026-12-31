@@ -23,5 +23,7 @@ urlpatterns = [
     path('orders/<int:order_id>/pay/', payment_views.payment, name='payment'),
     path('accounts/login/', auth_views.LoginView.as_view(template_name='accounts/login.html'), name='login'),
     path('accounts/register/', accounts_views.register, name='register'),
+    path('accounts/verify/<uuid:token>/', accounts_views.verify, name='verify'),
+    path('accounts/resend/', accounts_views.resend, name='resend'),
     path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]

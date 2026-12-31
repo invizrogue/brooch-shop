@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Брошка «Улыбка»">
+  <rect width="400" height="400" rx="28" fill="#fdf0e0"/>
+  <g opacity="0.3" fill="#c9975c"><circle cx="34" cy="36" r="5"/><circle cx="366" cy="34" r="5"/><circle cx="36" cy="364" r="5"/><circle cx="364" cy="366" r="5"/><circle cx="200" cy="28" r="5"/><circle cx="26" cy="200" r="5"/></g>
+  <circle cx="200" cy="188" r="130" fill="#ffffff" opacity="0.55"/>
+  <circle cx="200" cy="188" r="130" fill="none" stroke="#c9975c" stroke-width="6"/>
+  <circle cx="200" cy="188" r="116" fill="none" stroke="#c9975c" stroke-width="2" opacity="0.55"/>
+  <g transform="translate(200 188) rotate(-12) scale(0.85)"><path d="M-52 0 L-94 -32 L-86 0 L-94 32 Z" fill="#d9a05b"/><ellipse rx="56" ry="34" fill="#b57a2e"/><path d="M-8 -30 Q 8 0 -8 30" stroke="#d9a05b" stroke-width="2.5" fill="none" opacity="0.7"/><path d="M14 -33 Q 30 0 14 33" stroke="#d9a05b" stroke-width="2.5" fill="none" opacity="0.7"/><circle cx="34" cy="-8" r="5" fill="#26201a"/><circle cx="35.5" cy="-9.5" r="1.6" fill="#ffffff"/><path d="M56 -4 Q 62 0 56 5" stroke="#26201a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="76" cy="-44" r="5" fill="#c9975c" opacity="0.6"/><circle cx="90" cy="-58" r="3.5" fill="#c9975c" opacity="0.6"/></g>
+  <line x1="200" y1="324" x2="200" y2="344" stroke="#c9975c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="350" r="6" fill="#c9975c"/>
+</svg>

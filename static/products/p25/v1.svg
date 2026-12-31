@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Брошка «Кактус»">
+  <rect width="400" height="400" rx="28" fill="#eef2f7"/>
+  <g opacity="0.3" fill="#d9b45b"><circle cx="34" cy="36" r="5"/><circle cx="366" cy="34" r="5"/><circle cx="36" cy="364" r="5"/><circle cx="364" cy="366" r="5"/><circle cx="200" cy="28" r="5"/><circle cx="26" cy="200" r="5"/></g>
+  <circle cx="200" cy="188" r="130" fill="#ffffff" opacity="0.55"/>
+  <circle cx="200" cy="188" r="130" fill="none" stroke="#d9b45b" stroke-width="6"/>
+  <circle cx="200" cy="188" r="116" fill="none" stroke="#d9b45b" stroke-width="2" opacity="0.55"/>
+  <g transform="translate(200 188) rotate(0) scale(1.0)"><path d="M-40 6 L-84 -12 L-78 22 Z" fill="#7f9fc9"/><path d="M-38 18 L-86 34 L-72 46 Z" fill="#7f9fc9" opacity="0.85"/><ellipse cx="0" cy="12" rx="46" ry="35" fill="#3f5f8a"/><circle cx="40" cy="-28" r="21" fill="#3f5f8a"/><polygon points="58,-32 80,-24 58,-16" fill="#d9b45b"/><circle cx="46" cy="-33" r="4" fill="#26201a"/><circle cx="47.5" cy="-34.5" r="1.4" fill="#ffffff"/><ellipse rx="30" ry="18" transform="translate(-8 2) rotate(-22)" fill="#7f9fc9"/><line x1="-16" y1="48" x2="18" y2="48" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/><line x1="-10" y1="44" x2="-10" y2="49" stroke="#6b4a2a" stroke-width="3"/><line x1="10" y1="44" x2="10" y2="49" stroke="#6b4a2a" stroke-width="3"/></g>
+  <line x1="200" y1="324" x2="200" y2="344" stroke="#d9b45b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="350" r="6" fill="#d9b45b"/>
+</svg>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Повторная отправка — Магазин брошек{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px; margin:0 auto;">
+  <h2>Повторная отправка ссылки</h2>
+  <p class="muted">Укажите адрес почты, на который вы регистрировались, — мы отправим новую ссылку подтверждения.</p>
+  {% if error %}<p class="stock-out">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>Электронная почта
+      <input type="email" name="email" value="{{ request.POST.email|default:'' }}" required autofocus style="width:100%; margin-top:6px; padding:8px 10px; border:1px solid #d8cbb8; border-radius:8px;">
+    </label>
+    <div style="margin-top:14px;">
+      <button type="submit">Отправить ссылку</button>
+    </div>
+  </form>
+  <p class="muted" style="margin-top:14px;"><a href="{% url 'login' %}">← Назад ко входу</a></p>
+</div>
+{% endblock %}

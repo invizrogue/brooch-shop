@@ -21,6 +21,11 @@
 <div class="grid">
   {% for product in page.object_list %}
     <div class="item">
+      {% if product.image %}
+        <a href="{% url 'product_detail' product.pk %}"><img class="item-img" src="/static/{{ product.image }}" alt="{{ product.name }}"></a>
+      {% else %}
+        <div class="placeholder-img">🎀</div>
+      {% endif %}
       <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
       <span class="price">{{ product.price }} ₽</span>
       {% if product.stock %}

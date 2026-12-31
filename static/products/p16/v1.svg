@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Брошка «Колокольчик»">
+  <rect width="400" height="400" rx="28" fill="#eef2f7"/>
+  <g opacity="0.3" fill="#d9b45b"><circle cx="34" cy="36" r="5"/><circle cx="366" cy="34" r="5"/><circle cx="36" cy="364" r="5"/><circle cx="364" cy="366" r="5"/><circle cx="200" cy="28" r="5"/><circle cx="26" cy="200" r="5"/></g>
+  <circle cx="200" cy="188" r="130" fill="#ffffff" opacity="0.55"/>
+  <circle cx="200" cy="188" r="130" fill="none" stroke="#d9b45b" stroke-width="6"/>
+  <circle cx="200" cy="188" r="116" fill="none" stroke="#d9b45b" stroke-width="2" opacity="0.55"/>
+  <g transform="translate(200 188) rotate(0) scale(1.0)"><mask id="mc"><rect x="-110" y="-110" width="220" height="220" fill="#ffffff"/><circle cx="34" cy="-26" r="72" fill="#000000"/></mask><circle r="78" fill="#3f5f8a" mask="url(#mc)"/><circle cx="-52" cy="-52" r="5" fill="#d9b45b"/><circle cx="-70" cy="6" r="4" fill="#d9b45b"/><circle cx="-44" cy="40" r="3.5" fill="#d9b45b"/></g>
+  <line x1="200" y1="324" x2="200" y2="344" stroke="#d9b45b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="350" r="6" fill="#d9b45b"/>
+</svg>

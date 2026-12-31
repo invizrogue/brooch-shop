@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Почта отправлена — Магазин брошек{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px; margin:0 auto;">
+  <h2>Почти готово! ✉️</h2>
+  <p>Здравствуйте, <strong>{{ user.username }}</strong>! Мы отправили письмо на <strong>{{ user.email }}</strong> со ссылкой для подтверждения. Откройте его и перейдите по ссылке — после этого вы сможете войти и делать заказы.</p>
+  <p class="muted" style="margin-top:14px;">Письмо не дошло или вы хотите перейти сразу? Воспользуйтесь прямой ссылкой:</p>
+  <p style="margin:14px 0 6px; word-break:break-all; font-size:13px; color:#7a6f60;">{{ verify_url }}</p>
+  <p><a class="btn" href="{{ verify_url }}">Подтвердить почту →</a></p>
+  <p class="muted" style="margin-top:16px;">Ссылка действует 24 часа. Если что-то пойдёт не так — <a href="{% url 'resend' %}">запросите новую</a>.</p>
+</div>
+{% endblock %}
